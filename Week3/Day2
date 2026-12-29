@@ -1,0 +1,99 @@
+## 𝟏𝟏. 𝐍𝐞𝐬𝐭𝐞𝐝 𝐈𝐅 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭𝐬 - 𝐀 𝐧𝐞𝐬𝐭𝐞𝐝 `𝐢𝐟` 𝐢𝐬 𝐚 𝐜𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧𝐚𝐥 𝐬𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭 𝐢𝐧𝐬𝐢𝐝𝐞 𝐚𝐧𝐨𝐭𝐡𝐞𝐫 𝐜𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧𝐚𝐥 𝐬𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+Use it when a later decision should only be checked after an earlier condition succeeds.
+
+### 𝐒𝐲𝐧𝐭𝐚𝐱
+if outer_condition:
+    if inner_condition:
+        statement
+    else:
+        statement
+else:
+    statement
+
+### 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐄𝐱𝐚𝐦𝐩𝐥𝐞: 𝐌𝐮𝐥𝐭𝐢-𝐒𝐭𝐚𝐠𝐞 𝐈𝐧𝐭𝐞𝐫𝐧𝐬𝐡𝐢𝐩 𝐒𝐜𝐫𝐞𝐞𝐧𝐢𝐧𝐠
+cgpa = 7.8
+backlogs = 0
+skills = {"Python", "SQL"}
+required_skills = {"Python", "SQL"}
+
+if cgpa >= 7.0:
+    print("Stage 1 Passed: CGPA Verified")
+    if backlogs == 0:
+        print("Stage 2 Passed: Backlogs Verified")
+
+        if required_skills.issubset(skills):
+            print("Stage 3 Passed: Skills Verified")
+            print("Eligible for Internship")
+        else:
+            print("Rejected: Required Skills Missing")
+    else:
+        print("Rejected: Active Backlogs Present")
+else:
+    print("Rejected: CGPA Requirement Not Met")
+
+### 𝐖𝐡𝐞𝐧 𝐒𝐡𝐨𝐮𝐥𝐝 𝐘𝐨𝐮 𝐔𝐬𝐞 𝐍𝐞𝐬𝐭𝐞𝐝 𝐈𝐅?
+Use nested conditions when:
+- The next decision depends on the previous decision.
+- Each failed stage needs a different message.
+- You need to avoid performing later checks before earlier requirements pass.
+
+### 𝐍𝐞𝐬𝐭𝐞𝐝 𝐈𝐅 𝐯𝐬 𝐀𝐍𝐃
+For simple eligibility checks, prefer:
+if cgpa >= 7.0 and backlogs == 0 and attendance >= 75:
+    print("Eligible")
+
+-> Do not create unnecessary nested blocks when one clear logical condition is sufficient.
+
+## 𝟏𝟐. 𝐈𝐧𝐝𝐞𝐧𝐭𝐚𝐭𝐢𝐨𝐧 — 𝐏𝐲𝐭𝐡𝐨𝐧'𝐬 𝐒𝐭𝐫𝐮𝐜𝐭𝐮𝐫𝐞
+Python uses indentation to identify which statements belong to a conditional block.
+
+Correct:
+if True:
+    print("Valid")
+
+Incorrect:
+if True:
+print("Invalid Indentation")
+
+The second example raises an `IndentationError`
+**Professional coding rule:** Maintain consistent indentation. Use four spaces per indentation level.
+
+# 𝟏𝟑. 𝐕𝐢𝐬𝐮𝐚𝐥 𝐃𝐞𝐜𝐢𝐬𝐢𝐨𝐧-𝐌𝐚𝐤𝐢𝐧𝐠 𝐏𝐫𝐚𝐜𝐭𝐢𝐜𝐞
+### Example: Online Order Checkout
+A simplified checkout process:
+
+𝐂𝐮𝐬𝐭𝐨𝐦𝐞𝐫 𝐜𝐥𝐢𝐜𝐤𝐬 𝐏𝐚𝐲
+        |
+        v
+Is the item available?
+   /           \
+ No             Yes
+ |               |
+Reject      Verify payment
+                 |
+            Is payment valid?
+              /      \
+            No        Yes
+            |          |
+        Payment     Confirm
+        Failed       Order
+```
+
+### Example: Secure Application Login
+𝐔𝐬𝐞𝐫 𝐞𝐧𝐭𝐞𝐫𝐬 𝐜𝐫𝐞𝐝𝐞𝐧𝐭𝐢𝐚𝐥𝐬
+          |
+          v
+Is username valid?
+     /          \
+   No            Yes
+   |              |
+Reject       Check password
+                 |
+          Is password valid?
+              /       \
+            No         Yes
+            |           |
+       Reject Login   Login Success
+       
+       
+These are simplified learning models. Production systems include additional security, validation, logging, error handling, and service checks.
