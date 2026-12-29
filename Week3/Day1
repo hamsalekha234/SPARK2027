@@ -1,0 +1,294 @@
+## ᴡᴇᴇᴋ 3 | ᴅᴀʏ 1 — ᴄᴏɴᴅɪᴛɪᴏɴᴀʟ ꜱᴛᴀᴛᴇᴍᴇɴᴛꜱ & ʙᴏᴏʟᴇᴀɴ ʟᴏɢɪᴄ
+
+> **𝑷𝒚𝒕𝒉𝒐𝒏 𝑭𝒖𝒏𝒅𝒂𝒎𝒆𝒏𝒕𝒂𝒍𝒔 & 𝑷𝒓𝒐𝒈𝒓𝒂𝒎𝒎𝒊𝒏𝒈 𝑳𝒐𝒈𝒊𝒄**  
+> Learn how software makes decisions. Think like an engineer, not just a person writing Python syntax.
+
+## 𝟏. 𝑨𝒃𝒐𝒖𝒕 𝑻𝒉𝒊𝒔 𝑳𝒆𝒔𝒔𝒐𝒏
+Conditional statements are the decision-making system of a software application
+They allow a program to evaluate conditions and execute different actions depending on whether those conditions are `True` or `False`
+Without conditional logic, applications cannot properly validate users, determine eligibility, authorize payments, route requests, or automate business workflows
+
+### 𝑹𝒆𝒂𝒍-𝒘𝒐𝒓𝒍𝒅 𝒔𝒐𝒇𝒕𝒘𝒂𝒓𝒆 𝒆𝒙𝒂𝒎𝒑𝒍𝒆𝒔
+ ᴀᴘᴘʟɪᴄᴀᴛɪᴏɴ / ꜱʏꜱᴛᴇᴍ | Decision made by the software 
+ ɪɴꜱᴛᴀɢʀᴀᴍ ʟᴏɢɪɴ | Is the entered password valid? 
+ ꜱᴡɪɢɢʏ ᴅᴇʟɪᴠᴇʀʏ | Is the restaurant accepting orders and is delivery available? 
+ ɴᴇᴛꜰʟɪx ʀᴇᴄᴏᴍᴍᴇɴᴅᴀᴛɪᴏɴꜱ | Does the content match the user's preferences? 
+ ɪɴᴛᴇʀɴꜱʜɪᴘ ᴘᴏʀᴛᴀʟ | Does the candidate meet the eligibility criteria? 
+ ᴘᴀʏᴍᴇɴᴛ ɢᴀᴛᴇᴡᴀʏ | Is the payment verified before confirming the order? 
+ ᴀɪ ᴀꜱꜱɪꜱᴛᴀɴᴛ | Does the request satisfy the system's rules and restrictions? 
+
+**𝐓𝐡𝐢𝐧𝐤 𝐚𝐛𝐨𝐮𝐭 𝐢𝐭:** Every intelligent application contains decision rules. Your responsibility as a developer is to understand those rules and implement them correctly.
+
+## 𝟐. 𝐋𝐞𝐚𝐫𝐧𝐢𝐧𝐠 𝐎𝐛𝐣𝐞𝐜𝐭𝐢𝐯𝐞𝐬
+By the end of this lesson, you should be able to:
+- Understand Boolean values: `True` and `False`
+- Use comparison operators to evaluate conditions
+- Implement `if`, `if-else`, and `if-elif-else`
+- Combine conditions using `and`, `or`, and `not`
+- Check values using `in` and `not in`
+- Write conditional expressions using ternary syntax
+- Implement nested conditions for multi-stage decisions
+- Identify common logical errors and debug them
+- Translate a business requirement into Python decision logic
+- Test normal, boundary, invalid, and exceptional inputs
+
+## 𝟑. 𝐇𝐨𝐰 𝐚 𝐒𝐨𝐟𝐭𝐰𝐚𝐫𝐞 𝐃𝐞𝐜𝐢𝐬𝐢𝐨𝐧 𝐖𝐨𝐫𝐤𝐬
+Every conditional decision follows a basic process:
+**𝑰𝑵𝑷𝑼𝑻 → 𝑪𝑶𝑵𝑫𝑰𝑻𝑰𝑶𝑵 𝑪𝑯𝑬𝑪𝑲 → 𝑻𝑹𝑼𝑬 / 𝑭𝑨𝑳𝑺𝑬 → 𝑨𝑪𝑻𝑰𝑶𝑵**
+
+𝐄𝐱𝐚𝐦𝐩𝐥𝐞: Internship eligibility
+cgpa = 7.8
+if cgpa >= 7.0:
+    print("Eligible for Internship")
+else:
+    print("Not Eligible")
+```
+The program evaluates `cgpa >= 7.0`
+Since the condition is `True`, the first block executes
+
+## 𝟒. 𝐁𝐨𝐨𝐥𝐞𝐚𝐧 𝐕𝐚𝐥𝐮𝐞𝐬 𝐚𝐧𝐝 𝐂𝐨𝐦𝐩𝐚𝐫𝐢𝐬𝐨𝐧 𝐎𝐩𝐞𝐫𝐚𝐭𝐨𝐫𝐬
+A Boolean value represents one of two possible results:
+True
+False
+
+Comparison operators help Python evaluate conditions
+Operator  Meaning      Example 
+ `==` | Equal to | `10 == 10` 
+ `!=` | Not equal to | `10 != 5` 
+ `>` | Greater than | `10 > 5` 
+ `<` | Less than | `5 < 10` 
+ `>=` | Greater than or equal to | `7 >= 7` 
+ `<=` | Less than or equal to | `5 <= 10` 
+
+Example:
+age = 20
+print(age >= 18)  # True
+print(age < 18)   # False
+print(age == 20)  # True
+
+**𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭:** A condition is an expression that evaluates to a Boolean result. Do not confuse `=` (assignment) with `==` (comparison)
+
+## 𝟓. 𝐈𝐅 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+The `if` statement executes a block of code only when its condition evaluates to `True`
+If the condition is `False`, Python skips that block
+
+### Syntax
+if condition:
+    statement
+
+### Corporate Example: Internship Age Verification
+age = 20
+if age >= 18:
+    print("Eligible to Apply")
+
+### 𝑰𝒏𝒅𝒖𝒔𝒕𝒓𝒚 𝑨𝒑𝒑𝒍𝒊𝒄𝒂𝒕𝒊𝒐𝒏𝒔
+- Minimum age verification
+- Profile completion checks
+- Product availability checks
+- Input validation
+- Account status verification
+
+**Mentor checkpoint:** What happens when the user's age is 16? Explain why the program does not print anything
+
+## 𝟔. 𝐈𝐅-𝐄𝐋𝐒𝐄 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+`if-else` handles two possible outcomes
+
+- `if` executes when the condition is `True`
+- `else` executes when the condition is `False`
+
+### Syntax
+if condition:
+    # Executes when True
+else:
+    # Executes when False
+
+### Corporate Example: Candidate Eligibility
+cgpa = 6.5
+if cgpa >= 7.0:
+    print("Candidate Eligible")
+else:
+    print("Candidate Not Eligible")
+    
+### Corporate Example: Login Validation
+entered_password = "python123"
+stored_password = "python123"
+
+if entered_password == stored_password:
+    print("Login Successful")
+else:
+    print("Invalid Password")
+
+*Note: This is a teaching example. Real applications must never store plaintext passwords; they use secure password hashing and verification*
+
+### Common Mistake
+is_eligible = True
+# Unnecessary comparison
+if is_eligible == True:
+    print("Eligible")
+
+Cleaner:
+if is_eligible:
+    print("Eligible")
+
+**𝐑𝐮𝐥𝐞:** When a variable already contains a Boolean value, use it directly
+
+## 𝟕. 𝐈𝐅-𝐄𝐋𝐈𝐅-𝐄𝐋𝐒𝐄 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+Real applications often require more than two possible outcomes
+`if-elif-else` allows Python to evaluate multiple conditions from top to bottom
+
+**𝐆𝐨𝐥𝐝𝐞𝐧 𝐑𝐮𝐥𝐞:** Python executes the first matching condition and skips the remaining `elif` and `else` blocks
+
+### 𝐒𝐲𝐧𝐭𝐚𝐱
+if condition_1:
+    statement_1
+
+elif condition_2:
+    statement_2
+
+elif condition_3:
+    statement_3
+
+else:
+    default_statement
+
+### 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐄𝐱𝐚𝐦𝐩𝐥𝐞: Student Performance Classification
+marks = 82
+if marks >= 90:
+    print("Excellent")
+
+elif marks >= 75:
+    print("Good")
+
+elif marks >= 50:
+    print("Average")
+
+else:
+    print("Needs Improvement")
+
+### 𝑾𝒉𝒚 𝑪𝒐𝒏𝒅𝒊𝒕𝒊𝒐𝒏 𝑶𝒓𝒅𝒆𝒓𝒊𝒏𝒈 𝑴𝒂𝒕𝒕𝒆𝒓𝒔
+Incorrect ordering:
+marks = 95
+if marks >= 40:
+    print("Pass")
+
+elif marks >= 90:
+    print("Excellent")
+
+The output is `Pass`, because the first condition already matched
+
+Correct ordering:
+marks = 95
+if marks >= 90:
+    print("Excellent")
+
+elif marks >= 40:
+    print("Pass")
+
+else:
+    print("Fail")
+
+**𝑫𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒓 𝒓𝒖𝒍𝒆:** Arrange overlapping conditions from the most specific or highest threshold to the broader conditions.
+
+## 𝟖. 𝐋𝐨𝐠𝐢𝐜𝐚𝐥 𝐎𝐩𝐞𝐫𝐚𝐭𝐨𝐫𝐬 — AND, OR, NOT
+Logical operators combine or reverse Boolean conditions
+
+### A. AND
+**𝐂𝐨𝐧𝐜𝐞𝐩𝐭:** Every condition must be `True` for the complete expression to be `True`.
+ A        B    A and B 
+ True | True | True |
+ True | False | False |
+False | True | False |
+False | False | False |
+
+𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐞𝐱𝐚𝐦𝐩𝐥𝐞: 𝐄𝐱𝐚𝐦𝐢𝐧𝐚𝐭𝐢𝐨𝐧 𝐞𝐥𝐢𝐠𝐢𝐛𝐢𝐥𝐢𝐭𝐲
+cgpa = 7.8
+attendance = 82
+backlogs = 0
+hall_ticket = True
+
+if cgpa >= 7.0 and attendance >= 75 and backlogs == 0 and hall_ticket:
+    print("Eligible for Examination")
+else:
+    print("Eligibility Criteria Not Met")
+    
+### 𝐁. 𝐎𝐑- At least one condition must be `True`
+
+ 𝐀      𝐁     𝐀 𝐨𝐫 𝐁 
+ True | True | True 
+ True | False | True 
+ False | True | True 
+ False | False | False 
+
+𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐞𝐱𝐚𝐦𝐩𝐥𝐞: Candidate profile screening
+projects = 5
+internships = 1
+
+if projects >= 5 or internships >= 3:
+    print("Meets Initial Profile Criteria")
+else:
+    print("Build More Practical Experience")
+
+### 𝐂. 𝐍𝐎𝐓 - `not` reverses a Boolean value.
+is_blocked = False
+if not is_blocked:
+    print("Account Access Allowed")
+else:
+    print("Account Blocked")
+```
+
+### 𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭: Short-Circuit Evaluation
+Python evaluates logical expressions efficiently
+
+- With `and`, if the left condition is `False`, Python does not need to evaluate the right side.
+- With `or`, if the left condition is `True`, Python does not need to evaluate the right side.
+
+### 𝐂𝐨𝐦𝐦𝐨𝐧 𝐎𝐑 𝐌𝐢𝐬𝐭𝐚𝐤𝐞
+Incorrect:
+skill = "Python"
+if skill == "Python" or "SQL":
+    print("Skill Matched")
+
+Correct:
+if skill == "Python" or skill == "SQL":
+    print("Skill Matched")
+
+Cleaner:
+if skill in {"Python", "SQL"}:
+    print("Skill Matched")
+
+**𝐑𝐞𝐦𝐞𝐦𝐛𝐞𝐫:** Every comparison in a logical expression must be written explicitly unless you are using a valid membership check
+
+### 𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭: 𝐎𝐩𝐞𝐫𝐚𝐭𝐨𝐫 𝐏𝐫𝐞𝐜𝐞𝐝𝐞𝐧𝐜𝐞
+`and` is evaluated before `or`
+Avoid ambiguous business rules. Use parentheses to make the intended logic clear
+
+if (attendance >= 75 and backlogs == 0) or special_permission:
+    print("Eligible for Review")
+
+-> 𝑁𝑒𝑣𝑒𝑟 𝑎𝑠𝑠𝑢𝑚𝑒 𝑎 𝑐𝑜𝑚𝑝𝑙𝑒𝑥 𝑒𝑙𝑖𝑔𝑖𝑏𝑖𝑙𝑖𝑡𝑦 𝑟𝑢𝑙𝑒 𝑖𝑠 𝑐𝑜𝑟𝑟𝑒𝑐𝑡 𝑤𝑖𝑡ℎ𝑜𝑢𝑡 𝑡𝑒𝑠𝑡𝑖𝑛𝑔 𝑖𝑡 𝑎𝑔𝑎𝑖𝑛𝑠𝑡 𝑟𝑒𝑎𝑙 𝑐𝑎𝑠𝑒𝑠
+
+## 𝟗. 𝐈𝐍 𝐚𝐧𝐝 𝐍𝐎𝐓 𝐈𝐍 — 𝐌𝐞𝐦𝐛𝐞𝐫𝐬𝐡𝐢𝐩 𝐎𝐩𝐞𝐫𝐚𝐭𝐨𝐫𝐬
+Membership operators check whether a value exists inside a collection such as a list, tuple, set, dictionary, or string.
+
+value in collection
+value not in collection
+
+### 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐄𝐱𝐚𝐦𝐩𝐥𝐞: 𝐑𝐞𝐪𝐮𝐢𝐫𝐞𝐝 𝐒𝐤𝐢𝐥𝐥 𝐕𝐞𝐫𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧
+skills = {"Python", "SQL", "Git"}
+required_skills = {"Python", "SQL"}
+
+if required_skills.issubset(skills):
+    print("Required Skills Available")
+else:
+    print("Missing Required Skills")
+
+### 𝐌𝐨𝐫𝐞 𝐄𝐱𝐚𝐦𝐩𝐥𝐞𝐬
+skills = ["Python", "SQL", "Excel"]
+print("Python" in skills)       # True
+print("Java" in skills)         # False
+print("Java" not in skills)     # True
+
+**𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭:**
+- `in` checks dictionary keys, not values
+- Sets are useful for membership checks and removing duplicate values
+- Use `not in` when checking that an item is absent
