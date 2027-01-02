@@ -1,0 +1,17 @@
+ TEST:
+def get_grade(marks):
+    if marks >= 90:
+        print("A+")
+    elif marks >= 80:
+        print("A")
+    elif marks >= 70:
+        print("B")
+    elif marks >= 60:
+        print("C")
+    elif marks >= 50:
+        print("D")
+    else:
+        print("F")
+test_marks = [95, 82, 76, 61, 45]
+for marks in test_marks:
+    get_grade(marks)
